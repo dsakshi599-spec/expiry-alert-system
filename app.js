@@ -40,16 +40,16 @@ let last=[[],[]];
 function showReport(f={}){last=report(f.from,f.to,f.cat);$('#out').innerHTML=`<h2>${esc(rep)}</h2>`+table(...last)}
 function render(){$('#nav').hidden=false;$('#nav').innerHTML=PAGES.map(n=>`<button class="${n===page?'on':''}" data-page="${n}">${n}</button>`).join('');$('#app').innerHTML=views[page]();if(page==='Reports')showReport()}
 function login(){$('#nav').hidden=true;$('#app').innerHTML=form('auth',field('email','Email','email')+field('password','Password','password','required minlength="8"'),'Log in')+'<button data-auth="signup">Create account</button> <button data-auth="reset">Forgot password</button>'}
-document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),btn=f.querySelector('button');
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fid=f.getAttribute('id'),v=Object.fromEntries(new FormData(f)),btn=f.querySelector('button');
  for(const k in v)if(typeof v[k]==='string'&&k!=='password')v[k]=v[k].trim()||null;
- if(f.id==='report'){rep=v.rep;return showReport(v)}
+ if(fid==='report'){rep=v.rep;return showReport(v)}
  btn.disabled=true;say('');
  try{
-  if(f.id==='auth'){must(await db.auth.signInWithPassword(v));await load()}
+  if(fid==='auth'){must(await db.auth.signInWithPassword(v));await load()}
   else{
-   if(f.id==='product'){const {id,...row}=v;row.brand=row.brand||'';must(id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row))}
-   else if(f.id==='supplier')must(await db.from('suppliers').insert(v));
-   else must(await db.rpc({purchase:'add_purchase',sale:'sell',remove:'remove_stock'}[f.id],v));
+   if(fid==='product'){const {id,...row}=v;row.brand=row.brand||'';must(id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row))}
+   else if(fid==='supplier')must(await db.from('suppliers').insert(v));
+   else must(await db.rpc({purchase:'add_purchase',sale:'sell',remove:'remove_stock'}[fid],v));
    await load();say('Saved')
   }
  }catch(err){say(err.message)}finally{btn.disabled=false}});
