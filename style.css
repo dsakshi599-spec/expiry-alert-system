@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Trebuchet MS",Verdana,sans-serif;background:#eef1f5;color:#172033}
+header{background:#14264d;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}header b{font-size:24px}
+nav{display:flex;flex-wrap:wrap;gap:4px}button{font:inherit;border:0;border-radius:6px;padding:9px 14px;background:#14264d;color:#fff;cursor:pointer}
+nav button.on{background:#ffd54a;color:#14264d}button:disabled{opacity:.5}:focus-visible{outline:3px solid #e09100}
+main{max-width:1000px;margin:auto;padding:16px}#msg{margin:0;text-align:center;font-weight:700}#msg:not(:empty){padding:8px;background:#ffd54a}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;background:#fff;padding:14px;border-radius:10px;margin-bottom:16px}
+label{display:grid;font-size:14px}input,select{font:inherit;padding:8px;border:1px solid #99a3b5;border-radius:6px;width:100%}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px;border-bottom:1px solid #dde2ea;text-align:left}
+.tags{display:flex;flex-wrap:wrap;gap:12px}.tag{background:#ffd54a;padding:12px 18px 12px 30px;min-width:170px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}.tag strong{display:block;font-size:34px}
+.Expired,.Out{color:#b3141d;font-weight:700}.Today,.Soon,.Low{color:#a85400;font-weight:700}.OK{color:#17703a}
+@media print{header,form,button,#msg{display:none}}
