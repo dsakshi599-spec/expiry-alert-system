@@ -48,3 +48,8 @@ end $$;
 
 revoke execute on function add_purchase,sell,remove_stock from public,anon;
 grant execute on function add_purchase,sell,remove_stock to authenticated;
+
+-- Table access for logged-in users (row level security still limits rows)
+grant usage on schema public to authenticated;
+grant select,insert,update on products,suppliers to authenticated;
+grant select on batches,movements to authenticated;
